@@ -34,13 +34,13 @@
 
   /* 卡片：信用卡比例 1.586，正面餘額、背面新增紀錄 */
   .flip { perspective: 1400px; }
-  .inner { display: grid; transform-style: preserve-3d; transition: transform .75s var(--ease); }
+  .inner { display: grid; transform-style: preserve-3d; transition: transform .6s var(--ease); will-change: transform; transform: translateZ(0); }
   .flipped .inner { transform: rotateY(180deg); }
-  .face { grid-area: 1 / 1; border-radius: 14px; overflow: hidden; background: var(--enamel); position: relative;
+  .face { transform: translateZ(0); grid-area: 1 / 1; border-radius: 14px; overflow: hidden; background: var(--enamel); position: relative;
     -webkit-backface-visibility: hidden; backface-visibility: hidden;
     box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 3px 0 rgba(0,0,0,.25), 0 18px 26px -12px rgba(0,0,0,.7); }
   .front { aspect-ratio: 1.586; display: flex; flex-direction: column; cursor: pointer; }
-  .back { transform: rotateY(180deg); display: flex; flex-direction: column; }
+  .back { transform: rotateY(180deg) translateZ(0); display: flex; flex-direction: column; }
   .flipped .front { visibility: hidden; transition: visibility 0s .4s; }
   .inner:not(.x) .back { visibility: hidden; }
   .flipped .back { visibility: visible; }
